@@ -1,0 +1,11 @@
+{
+  "title_ko": "한국어 제목",
+  "title_ar": "عنوان الحكاية",
+  "trim_mm": [200, 200],
+  "review": {"blocking_uncertainties": [], "darija": "pending", "visual": "pending"},
+  "pages": [
+    {"id": "front", "kind": "front", "ko": "한국어 제목", "ar": "عنوان الحكاية", "image": "images/front.png", "alt_ko": "앞표지 그림을 설명"},
+    {"id": "p01", "kind": "body", "ko": "첫 장면의 한국어 원고", "ar": "حكاية قصيرة", "image": "images/p01.png", "alt_ko": "첫 장면의 그림을 설명", "fit": "contain"},
+    {"id": "back", "kind": "back", "ko": "뒤표지 한국어 문구", "ar": "هنا تكمّل الحكاية", "image": "images/back.png", "alt_ko": "뒤표지 그림을 설명"}
+  ]
+}

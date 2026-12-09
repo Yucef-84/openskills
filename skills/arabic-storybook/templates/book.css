@@ -1,0 +1,22 @@
+@page { size: __W__mm __H__mm; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; color: #20392f; }
+body { background: #e2e8e2; }
+.sheet { width: __W__mm; height: __H__mm; margin: 0 auto; display: grid;
+  grid-template-rows: minmax(0,1fr) minmax(0,__BAND__mm) 6mm; gap: 3mm;
+  padding: 8mm 9mm 5mm; background: #fffaf0; break-after: page; overflow: hidden; }
+.sheet:last-of-type { break-after: auto; }
+.sheet.front, .sheet.back { background: #eaf1e6; }
+.art { width: 100%; height: 100%; min-height: 0; display: block; object-fit: contain; background: #ebf0e6; border-radius: 5mm; }
+.art.cover { object-fit: cover; }
+.placeholder { display: grid; place-items: center; font: 14px sans-serif; color: #87402a; }
+.caption { min-height: 0; display: grid; align-content: center; gap: 2mm; min-width: 0; padding: 2mm; }
+.line { margin: 0; white-space: pre-wrap; text-align: start; overflow-wrap: break-word; min-width: 0; }
+.ko { font: 500 __KO__pt/1.46 'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif; word-break: keep-all; }
+.ar { font: 400 __AR__pt/1.48 'Noto Naskh Arabic','Noto Sans Arabic','DejaVu Sans','Geeza Pro','Arial',sans-serif; }
+.front .line { font-weight: 700; }
+.front .ko { font-size: __KOTITLE__pt; }
+.front .ar { font-size: __ARTITLE__pt; }
+.footer { color: #425b4f; text-align: center; font: 10pt/1.4 'Noto Sans CJK KR',sans-serif; }
+.draftmark { margin-inline-start: 1em; font-weight: bold; color: #913b23; }
+@media print { body { background: transparent; } .sheet { margin: 0; } }
