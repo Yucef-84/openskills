@@ -7,6 +7,17 @@ Hermes 채팅에서 `/arabic-storybook`과 동화 텍스트 또는 오디오를 
 - 수정: `/arabic-storybook <프로젝트 경로> p03 한국어 문장만 수정하고 PDF 새 버전으로.`
 - 재생성: `/arabic-storybook <프로젝트 경로> p03 삽화만 다시. 옷 색은 그대로.`
 
+## 판형 선택
+
+| 판형 | 가로 × 세로 | `book.json` 값 |
+|---|---:|---|
+| A4 세로 · 기본 | 210 × 297 mm | `"page_size": "a4-portrait"` |
+| A4 가로 | 297 × 210 mm | `"page_size": "a4-landscape"` |
+| A5 세로 | 148 × 210 mm | `"page_size": "a5-portrait"` |
+| 정사각 | 200 × 200 mm | `"page_size": "square"` |
+
+예: `/arabic-storybook 이 동화를 A4 가로로 만들어줘.` 직접 지정할 경우 `"trim_mm": [190, 240]`처럼 가로·세로를 mm로 입력한다(각 100–400 mm). 새 입력에는 `page_size`와 `trim_mm` 중 하나만 쓴다. 둘 다 생략하면 A4 세로다. 기존 파일의 `trim_mm`은 그대로 적용된다.
+
 ## 시스템 확인
 
 - PDF: Python 3.10+, 설치된 Chromium/Chrome(Linux/macOS), 한국어/아랍어 글꼴. Linux의 Playwright 캐시 Chromium이 있으면 자동 탐색한다. 필요하면 `--chrome /absolute/path/to/chrome` 또는 `ARABIC_STORYBOOK_CHROME`으로 실제 설치 파일을 지정한다. 기존 사용자 브라우저, 로그인이나 설정을 건드리지 않는다. 점검: `python3 "$SKILL/scripts/render_book.py" --doctor`. `--doctor`는 브라우저 경로/버전을 확인하며, 실제 glyph/조판은 렌더 테스트에서 확인한다.

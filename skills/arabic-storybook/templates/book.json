@@ -1,7 +1,7 @@
 {
   "title_ko": "한국어 제목",
   "title_ar": "عنوان الحكاية",
-  "trim_mm": [200, 200],
+  "page_size": "a4-portrait",
   "review": {"blocking_uncertainties": [], "darija": "pending", "visual": "pending"},
   "pages": [
     {"id": "front", "kind": "front", "ko": "한국어 제목", "ar": "عنوان الحكاية", "image": "images/front.png", "alt_ko": "앞표지 그림을 설명"},

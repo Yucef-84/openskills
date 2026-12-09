@@ -20,6 +20,13 @@ import unicodedata
 ROOT = Path(__file__).resolve().parent.parent
 LANG = 'arq-Arab-DZ'
 MIB = 1024**2
+DEFAULT_PAGE_SIZE = 'a4-portrait'
+PAGE_SIZES = {
+    'a4-portrait': (210, 297),
+    'a4-landscape': (297, 210),
+    'a5-portrait': (148, 210),
+    'square': (200, 200),
+}
 
 
 def chrome_path(explicit=None):
@@ -62,9 +69,17 @@ def load_book(path, draft):
         raise ValueError('book manifest must be an object')
     for key in ('title_ko','title_ar'):
         book[key] = text(book.get(key), key, key.endswith('_ar'))
-    trim = book.get('trim_mm')
-    if not isinstance(trim, list) or len(trim) != 2 or any(type(x) not in (int,float) or not 100 <= x <= 400 for x in trim):
-        raise ValueError('trim_mm: [width,height], each in 100–400 mm')
+    if 'trim_mm' in book:
+        if 'page_size' in book:
+            raise ValueError('choose one of page_size and trim_mm')
+        trim = book['trim_mm']
+        if not isinstance(trim, list) or len(trim) != 2 or any(type(x) not in (int,float) or not 100 <= x <= 400 for x in trim):
+            raise ValueError('trim_mm: [width,height], each in 100–400 mm')
+    else:
+        preset = book.get('page_size', DEFAULT_PAGE_SIZE)
+        if not isinstance(preset, str) or preset not in PAGE_SIZES:
+            raise ValueError('page_size: choose ' + ', '.join(PAGE_SIZES))
+        book['trim_mm'] = list(PAGE_SIZES[preset])
     review = book.get('review')
     if not isinstance(review, dict):
         raise ValueError('missing review object')

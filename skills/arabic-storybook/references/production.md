@@ -10,8 +10,9 @@
 
 ## 렌더링 자료
 
-`book.json`: `title_ko`, `title_ar`, `trim_mm`(가로·세로 mm), `review`(`blocking_uncertainties`, `darija`=`self-checked`/`native-reviewed`/`pending`, `visual`=`checked`/`pending`), `pages`. `pages`는 정확히 `front`, `p01`부터 연속한 본문, `back` 순서. 각 항목은 `id`, `kind`(`front`/`body`/`back`), `ko`, `ar`, `image`, `alt_ko`, 선택 `fit`(`contain`/`cover`). 앞표지/뒷표지의 한국어·다리자도 `ko`/`ar`에 넣고, 타이틀은 메타데이터용 `title_*`와 일치시킨다. 그림은 프로젝트 하위 로컬 PNG/JPEG/WebP만 허용한다. CSS/HTML 코드를 입력 필드에 넣지 않는다. 언어 둘 중 하나라도 빼거나 누락 텍스트를 서둘러 채우지 않는다.
+`book.json`: `title_ko`, `title_ar`, 판형(`page_size` 또는 `trim_mm`), `review`(`blocking_uncertainties`, `darija`=`self-checked`/`native-reviewed`/`pending`, `visual`=`checked`/`pending`), `pages`. `pages`는 정확히 `front`, `p01`부터 연속한 본문, `back` 순서. 각 항목은 `id`, `kind`(`front`/`body`/`back`), `ko`, `ar`, `image`, `alt_ko`, 선택 `fit`(`contain`/`cover`). 앞표지/뒷표지의 한국어·다리자도 `ko`/`ar`에 넣고, 타이틀은 메타데이터용 `title_*`와 일치시킨다. 그림은 프로젝트 하위 로컬 PNG/JPEG/WebP만 허용한다. CSS/HTML 코드를 입력 필드에 넣지 않는다. 언어 둘 중 하나라도 빼거나 누락 텍스트를 서둘러 채우지 않는다.
 
+- [판형 선택표](usage.md#판형-선택)의 `page_size` 또는 사용자 지정 `trim_mm: [가로, 세로]` 중 하나만 입력한다. 둘을 생략하면 A4 세로. 기존 책의 명시된 `trim_mm`을 그대로 지원한다. `preflight.json`의 `trim_mm`에서 실제 조판에 사용한 가로·세로를 확인한다.
 - 독립 문단 `lang="ko" dir="ltr"`, `lang="arq-Arab-DZ" dir="rtl"`. 아랍어는 논리 순서의 Unicode 입력(NFC) 유지, CSS 자간은 기본값, Chromium의 글꼴 셰이핑과 UBA 사용. 숫자/라틴 혼용에서 쉼표·괄호·시간이 다르게 읽히면 페이지 proof로 확인한다. 필요하면 문장을 분리한다. 수동 reverse, presentation forms, 보이지 않는 방향 override 금지.
 - 실제 납품 PDF도 뷰어에서 열어 대표 아랍어 문단을 확인한다. HTML proof가 맞아도 PDF 가독성을 대신 보증하지 않는다. 특히 아랍어와 라틴 이름·시간 표기·괄호가 한 문장에 섞인 페이지는 PDF에서 따로 확인한다.
 - 렌더러는 선택한 판형에 맞춘 본문·그림 영역을 검사한다. 넘치면 줄바꿈/문장 압축/페이지 수 또는 판형을 조정한다. 실패를 숨기려고 글꼴을 무작정 줄이지 않는다. `preflight.json`에서 이미지 크기와 실제 사용한 폰트를 확인하고, 모든 proof와 PDF에서 `لا`, `بـ`처럼 이어지는 자리와 의도적으로 이어지지 않는 자리를 구별한다.
