@@ -9,7 +9,7 @@ A collection of self-contained agent skills. Browse the [JSON catalog](catalog.j
 <!-- skills:start -->
 | Skill | 버전 | 설명 | 태그 |
 |---|---|---|---|
-| [arabic-storybook](skills/arabic-storybook/SKILL.md) | 1.1.0 | Use when adapting Algerian Darija tales into Korean–Darija picture books. 알제리 다리자 동화(텍스트·음성·전사)를 만 3~5세용 한국어·아랍문자 다리자 그림책으로 각색, 삽화 제작, RTL 조판 및 PDF 검수한다. | picture-books, algerian-darija, korean, rtl, pdf |
+| [arabic-storybook](skills/arabic-storybook/SKILL.md) | 1.2.0 | Use when adapting Algerian Darija tales into Korean–Darija picture books. 알제리 다리자 동화(텍스트·음성·전사)를 만 3~5세용 한국어·아랍문자 다리자 그림책으로 각색, 그림체 선택, 장면 연출·삽화 선별, RTL 조판 및 PDF 검수한다. | picture-books, algerian-darija, korean, rtl, pdf |
 <!-- skills:end -->
 
 ## Hermes에서 사용하기
