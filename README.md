@@ -1,19 +1,31 @@
 # Open Skills
 
-## `arabic-storybook`
+Hermes 등 AI 에이전트에서 골라 쓰는 스킬 모음입니다. 각 스킬의 실행 지침과 필요한 자료는 한 폴더에 함께 들어 있습니다.
 
-알제리 다리자 동화(텍스트·전사·녹음)를 만 3–5세용 한국어·다리자 이중언어 그림책으로 만드는 Hermes 스킬입니다. 전사 교정, 페이지 구성, 무문자 삽화, RTL 조판과 PDF 검수를 다룹니다. | A Hermes skill for adapting Algerian Darija tales into bilingual Korean–Darija picture books for ages 3–5.
+A collection of self-contained agent skills. Browse the [JSON catalog](catalog.json) or [add a skill](CONTRIBUTING.md).
 
-- [스킬 본문 / SKILL.md](skills/arabic-storybook/SKILL.md)
-- [설치·사용 상세 / Usage](skills/arabic-storybook/references/usage.md)
-- [오픈소스 출처와 라이선스 / Attribution](skills/arabic-storybook/references/upstreams.md)
+## 스킬 목록
 
-### 설치
+<!-- skills:start -->
+| Skill | 버전 | 설명 | 태그 |
+|---|---|---|---|
+| [arabic-storybook](skills/arabic-storybook/SKILL.md) | 1.1.0 | Use when adapting Algerian Darija tales into Korean–Darija picture books. 알제리 다리자 동화(텍스트·음성·전사)를 만 3~5세용 한국어·아랍문자 다리자 그림책으로 각색, 삽화 제작, RTL 조판 및 PDF 검수한다. | picture-books, algerian-darija, korean, rtl, pdf |
+<!-- skills:end -->
 
-1. `git clone https://github.com/Yucef-84/openskills.git`
-2. 저장소의 `skills/arabic-storybook` 디렉터리 전체를 사용하려는 Hermes 프로필의 `skills/` 디렉터리에 복사합니다. 기존 동일 이름의 스킬이 있다면 덮어쓰기 전에 비교하세요.
-3. 새 대화에서 `/arabic-storybook`을 입력하고 동화 텍스트·전사·녹음 중 하나를 제공합니다. 예: `/arabic-storybook 이 전사를 만 3~5세용으로. 원고와 스토리보드만.`
+## Hermes에서 사용하기
 
-PDF 출력에는 Python 3.10+, Chromium/Chrome, 한국어·아랍어 글꼴이 필요합니다. 녹음만 받았을 때는 선택적으로 로컬 faster-whisper를 쓰며, 실제 생성 삽화에는 활성 이미지 생성 도구 또는 사용자가 제공한 삽화가 필요합니다.
+1. `git clone https://github.com/Yucef-84/openskills.git`으로 저장소를 받습니다.
+2. 원하는 스킬의 지침과 의존성을 확인하고 `skills/<name>/` 폴더 전체를 사용하는 Hermes 프로필의 `skills/` 아래에 복사합니다. 같은 이름이 있으면 변경점을 먼저 확인하세요.
+3. 새 대화에서 사용자 호출을 지원하는 스킬은 `/<name>`으로 실행합니다.
 
-[MIT](LICENSE)
+### 그림책 제작 예시
+
+`/arabic-storybook 이 전사를 만 3~5세용으로. 원고와 스토리보드만.`
+
+PDF 출력에는 Python 3.10+, Chromium/Chrome과 한국어·아랍어 글꼴이 필요합니다. 음성 전사에는 선택적으로 로컬 faster-whisper를 사용합니다. 삽화는 이미지 생성 도구 또는 직접 제공한 그림을 사용합니다.
+
+[설치 및 사용법](skills/arabic-storybook/references/usage.md) · [출처 및 라이선스](skills/arabic-storybook/references/upstreams.md)
+
+## 기여 및 라이선스
+
+[스킬 추가 방법](CONTRIBUTING.md) · [MIT](LICENSE) · 외부 자료는 각 스킬에 포함된 라이선스를 확인하세요.
