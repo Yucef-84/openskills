@@ -1,11 +1,11 @@
 ---
 name: arabic-storybook
 description: Use when adapting Algerian Darija tales into Korean–Darija picture books. 알제리 다리자 동화(텍스트·음성·전사)를 만 3~5세용 한국어·아랍문자 다리자 그림책으로 각색, 원고별 그림체 추천과 12개 요소 편집, 장면 연출·삽화 선별, RTL 조판 및 PDF 검수한다.
-version: 1.3.0
+version: 1.4.0
 author: Oliver
 license: MIT
 user_invocable: true
-platforms: [linux, macos]
+platforms: [linux, macos, windows]
 metadata:
   hermes:
     tags: [picture-books, algerian-darija, korean, rtl, pdf]
@@ -20,7 +20,7 @@ metadata:
 - **원고·기획만**: 교정, 원고, 스토리보드, 요청 범위에 따라 그림체 선택과 삽화 프롬프트까지. 글만 요청하면 시각 선택은 생략한다. 외부 이미지 호출 없음.
 - **완성본**: 기획 → 그림체 선택 → 시험 삽화 검수 → 장면별 생성·선별 → 조판 → 검수. 비교 시안과 재시도도 생성 상한에 포함한다. 이미지 비용이나 외부 전송이 필요하고 아직 동의가 없다면 공급자·전송 범위와 생성 상한을 명시하고 한 번 승인받는다. 답이 없으면 기획까지만. 별도 원문, 원본 사진이나 녹음, 개인식별 정보는 이미지 공급자에 보내지 않는다.
 - **이어서 작업 / 페이지 수정**: 기존 프로젝트 절대경로와 대상(`front`, `p01`…, `back`)을 확인한다. 글만 수정, 그림만 재생성, 재조판 중 필요한 것만 한다.
-- 사용자 지정 작업 경로 우선. 없으면 현재 작업공간의 `arabic-storybooks/<slug>/`에 만들고, 충돌하면 새 폴더를 사용한다. 책마다 `source/`, `language-review.md`, `storyboard.md`, `visual-bible.md`, `prompts/`, `images/`, `book.json`, `qa.md`, `out/`를 둔다. 권리나 민감 정보가 불명확하면 해당 자료는 비공개 초안에만 쓰고 외부 전송·출판을 하지 않는다.
+- 사용자 지정 작업 경로 우선. 없으면 작업공간 저장 규칙(`.hermes.md` 또는 영구 메모리)에 지정된 작업자료 루트의 `arabic-storybooks/<slug>/`를 사용한다. 지정 루트가 없는 환경에서만 현재 작업공간에 만든다. 기존 책의 후속 작업은 해당 책 폴더를 이어 쓰고, 서로 다른 책의 slug가 충돌하면 새 이름을 사용한다. 책마다 `source/`, `language-review.md`, `storyboard.md`, `visual-bible.md`, `prompts/`, `images/`, `book.json`, `qa.md`, `out/`를 둔다. 권리나 민감 정보가 불명확하면 해당 자료는 비공개 초안에만 쓰고 외부 전송·출판을 하지 않는다.
 
 ## 1. 원문 파악 및 전사 교정
 
@@ -43,7 +43,7 @@ metadata:
 [그림체 선택·연출 지침](references/art-direction.md)과 [이미지·조판 가이드](references/production.md)를 적용한다.
 
 1. 새 책은 원고의 감정선·사건·배경을 분석하고 [12개 요소 데이터](data/styles.json)로 같은 장면에 어울리는 3–5개 조합과 추천 이유를 제시한다. [선택 도구](scripts/styles.py)로 후보를 검증하고 사용자가 바꾼 요소만 갱신한다. 선택 위임도 허용한다. 이미 정한 사항이나 기존 책의 스타일은 다시 묻지 않는다. 선택을 기다리는 동안 원고와 장면 계획을 진행하되 사용자가 요청한 비교 시안 외에는 이미지를 생성하지 않는다.
-2. 선택한 스타일과 고정 외형·복장·소품을 `visual-bible.md`에 저장한다. 표정과 몸짓은 감정에 맞게 바꾼다. 장면 목적에 따라 밀도와 카메라를 설계한다. 의인화는 원작과 맥락에 따라 판단한다.
+2. 선택한 스타일과 고정 외형·복장·소품을 `visual-bible.md`에 저장한다. 표정과 몸짓은 감정에 맞게 바꾼다. 장면 목적에 따라 밀도와 카메라를 설계한다. 시험 시안과 프롬프트만 요청된 경우에도 연속 장면이면 [연출 지침](references/art-direction.md)에 따라 카메라 전환표를 먼저 작성하고, 생성 전에 인접 쪽과 같은 장소의 재등장 쪽을 비교한다. 실제 그림 검수에서 인물 동작과 프레이밍 변화를 구별한다. [인물별 감정 연출](references/art-direction.md)도 함께 적용한다. 캐릭터 시트에 기본 미소를 고정하지 말고, 쪽마다 각 인물의 표정과 몸짓을 나눠 쓴다. 그림만 보고도 대사와 맞는 감정 전환이 읽혀야 한다. 의인화는 원작과 맥락에 따라 판단한다.
 3. 페이지마다 [아홉 가지 질문](templates/scene.md)으로 먼저 설계한다. 고정 설정과 장면별 연출을 결합해 무문자 삽화를 만든다. 제목도 나중에 조판한다. 검수된 참조 이미지는 도구가 지원하고 전송이 허용된 경우에만 쓴다. 도구가 없으면 프롬프트를 저장하고 공급자 선택 또는 사용자 삽화를 요청한다.
 4. 시험 삽화부터 실제 그림을 보고 같은 아홉 항목으로 평가한다. 나머지 페이지에도 적용한다. 선별한 근거를 남기고 실패한 장면만 수정·재검수한다. 미확인이나 실패가 남은 채택본은 `review.visual`을 `pending`으로 두고 검토본으로만 출력한다. 전 페이지의 실제 그림과 연속성을 확인해 통과하면 `checked`로 기록한다.
 
@@ -52,6 +52,16 @@ metadata:
 ## 4. 조판 실행과 납품 조건
 
 `templates/book.json`을 본문/표지 데이터로 채운다. `book.json`은 PDF에 들어갈 최종 두 언어 원고의 기준이다. 아래 `SKILL`은 이 스킬이 있는 실제 절대경로, `BOOK`은 프로젝트 절대경로이다. `out/v1`은 새 디렉터리를 사용한다.
+
+**Windows 렌더링**: Windows에서는 아래 전용 명령을 쓴다. 전용 환경을 처음 만들 때는 [사용 안내](references/usage.md#시스템-확인)를 따른다. `SKILL`은 `skill_view`가 반환한 `skill_dir`을 슬래시로 변환한 경로다. `styles.py`와 `transcribe.py`는 Hermes의 `python -X utf8`로 실행한다. PDF는 전용 Playwright 환경과 설치된 Chrome/Edge로 원본 렌더러에 연결한다. 업데이트 시 Windows 플랫폼 표기와 `render_windows.py` 연동을 유지하고 재검증한다.
+
+```sh
+PYWIN="$(cygpath -m "$HERMES_HOME")/skill-envs/arabic-storybook/Scripts/python.exe"
+"$PYWIN" -B -X utf8 "$SKILL/scripts/render_windows.py" --doctor
+"$PYWIN" -B -X utf8 "$SKILL/scripts/render_windows.py" "$BOOK/book.json" -o "$BOOK/out/v1"
+```
+
+Linux/macOS 전용:
 
 ```sh
 python3 "$SKILL/scripts/render_book.py" --doctor

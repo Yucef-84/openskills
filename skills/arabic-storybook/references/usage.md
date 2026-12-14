@@ -36,6 +36,16 @@ Hermes 채팅에서 `/arabic-storybook`과 동화 텍스트 또는 오디오를 
 ## 시스템 확인
 
 - PDF: Python 3.10+, 설치된 Chromium/Chrome(Linux/macOS), 한국어/아랍어 글꼴. Linux의 Playwright 캐시 Chromium이 있으면 자동 탐색한다. 필요하면 `--chrome /absolute/path/to/chrome` 또는 `ARABIC_STORYBOOK_CHROME`으로 실제 설치 파일을 지정한다. 기존 사용자 브라우저, 로그인이나 설정을 건드리지 않는다. 점검: `python3 "$SKILL/scripts/render_book.py" --doctor`. `--doctor`는 브라우저 경로/버전을 확인하며, 실제 glyph/조판은 렌더 테스트에서 확인한다.
+- Windows PDF: Python 3.10+, Python Playwright, 설치된 Chrome 또는 Edge가 필요하다. 별도 환경에 Playwright만 설치하고, 설치된 브라우저를 사용한다(Playwright 브라우저 다운로드 불필요). 아래는 PowerShell 예시이며 `<Hermes 홈>`과 `<스킬 경로>`를 실제 경로로 바꾼다. 브라우저 자동 탐색에 실패하면 `--chrome`으로 실행 파일을 지정한다.
+
+```powershell
+$EnvDir = '<Hermes 홈>/skill-envs/arabic-storybook'
+$Skill = '<스킬 경로>'
+python -m venv $EnvDir
+& "$EnvDir/Scripts/python.exe" -m pip install playwright
+& "$EnvDir/Scripts/python.exe" -B -X utf8 "$Skill/scripts/render_windows.py" --doctor
+```
+
 - 음성: 전사가 전달되면 추가 설치 불필요. 로컬 파일만 받았으면 faster-whisper가 이미 설치된 Python으로 아래 명령. 모델 기본은 **로컬에 캐시된** `base`; 다른 모델 이름/로컬 모델 디렉터리를 `--model`로 지정할 수 있다. 모델/패키지 자동 내려받기나 클라우드 전송이 없다. 일반 `python3`에 faster-whisper가 없다면 이미 설치된 Hermes 또는 STT 가상환경의 Python을 사용한다. 정밀한 재전사는 사용자 동의와 현지 화자 확인을 병행한다.
 
 ```sh
